@@ -12,21 +12,32 @@ class UserC(BaseModel):
     Country: str
 
 datos = [UserC (id = 1, Name = "Angel Antonio", Surname = "Gomera", Age = 25, Country = "RD"),
-        UserC (id = 2, Name = "Darli Mariela", Surname = "Diaz", Age = 22, Country = "EE.UU"),
-        UserC (id = 3, Name = "Dayelin", Surname = "Romero", Age = 18, Country = "Puerto Rico")
+        UserC (id = 2, Name = "Darli Mariela", Surname = "Diaz Gomera", Age = 22, Country = "EE.UU"),
+        UserC (id = 3, Name = "Dayelin", Surname = "Gonzales", Age = 18, Country = "Puerto Rico")
     ]
 
 
 # Todos los usuarios
 @appc.get("/users")
-async def usuario():
+async def usuarios():
     return datos
 
 # Path
 
 @appc.get("/user/{ID}")
-async def user_path(ID = int):
+async def user_path(ID: int):
     crear = filter(lambda userid : userid.id == ID, datos)
+    
+    try:
+        return list(crear)[0]
+    
+    except:
+        return {"Error 404 ❌" : "Usuario no encontrado"}
+
+# Query
+@appc.get("/user/")
+async def user_Query(ID: int):
+    crear = filter(lambda user : user.id == ID, datos)
     
     try:
         return list(crear)[0]
