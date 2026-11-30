@@ -83,7 +83,7 @@ async def user_put(user : UserC):
 
 # Delete - Eliminar usuario
 @appc.delete("/user/{ID}") 
-async def user_put(ID : int):
+async def user_delete(ID : int):
     
     for change in datos: 
         if change.id == ID:
