@@ -5,7 +5,8 @@ from fastapi import HTTPException, status
 from pydantic import BaseModel
 
 # Creando una instancia de la aplicación FastAPI
-router = APIRouter()
+router = APIRouter(prefix="/users",
+                    tags=["Usuarios"])
 
 # Entidad users_json que devuelve una lista de diccionarios con información de usuarios.
 class User(BaseModel):
@@ -21,17 +22,17 @@ users_data = [User(id = 1, name = "Darli Mariela", surname = "Gomera", age = 30,
             User(id = 3, name = "Maria", surname = "Lopez", age = 28, country = "Chile")
         ]  
 
-@router.get("/users_json")
+@router.get("/json")
 async def users_json():
     return [{"name" : "Darli Mariela", "surname" : "Gomera", "Edad" : 30, "Pais" : "EEUU"},
             {"name" : "Juan", "surname" : "Perez", "Edad" : 25, "Pais" : "RD"},
             {"name" : "Maria", "surname" : "Lopez", "Edad" : 28, "Pais" : "Chile"}]
 
-@router.get("/users")
+@router.get("/")
 async def users():
     return users_data
 
-@router.get("/user/{id_one}")
+@router.get("/path/{id_one}")
 async def user_one(id_one: int):
     # Filtramos la lista de usuarios para encontrar el usuario con el id especificado.
     user_list = filter(lambda user: user.id == id_one , users_data) 
@@ -42,7 +43,7 @@ async def user_one(id_one: int):
         return {"Error" : "Usuario no encontrado"}
     
     
-@router.get("/userQuery")
+@router.get("/query/")
 async def user_one(id: int):
     # Filtramos la lista de usuarios para encontrar el usuario con el id especificado.
     user_list = filter(lambda user: user.id == id , users_data) 
@@ -54,7 +55,7 @@ async def user_one(id: int):
 
 # Post
 
-@router.post("/user", status_code=status.HTTP_201_CREATED)
+@router.post("/post", status_code=status.HTTP_201_CREATED)
 async def user_post(user: User): 
 
     for existing_users in users_data:
@@ -77,7 +78,7 @@ async def user_post(user: User):
 
 # Put
 
-@router.put("/user")
+@router.put("/put")
 async def user_put(user: User):
     
     for inde, update in enumerate(users_data):
@@ -89,7 +90,7 @@ async def user_put(user: User):
 
 # delete
 
-@router.delete("/user/{id}")
+@router.delete("/delete/{id}")
 async def user_delete(id: int):
     
     for eliminar in users_data:
