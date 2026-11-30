@@ -1,13 +1,14 @@
 from fastapi import APIRouter
 
-router = APIRouter()
+router = APIRouter(prefix="/products",
+                    tags=["Produtos"])
 
 productos = ["0 - Camaron", "1 - Tostones", "2 - Papas fritas", "3 - Sopa francesa", "4 - Mofongo"]
 
-@router.get("/products")
+@router.get("/")
 async def products():
     return productos
 
-@router.get("/products/{id}")
+@router.get("/{id}")
 async def products(id : int):
     return productos[id]

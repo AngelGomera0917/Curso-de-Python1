@@ -1,16 +1,16 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI
 
 from routers import products, users1
 
-router = APIRouter()
+app = FastAPI()
 
-router.include_router(products.router)
-router.include_router(users1.router)
+app.include_router(products.router)
+app.include_router(users1.router)
 
-@router.get("/")
+@app.get("/")
 async def darli():
     return {"message" : "Darli - Bienvenida a mi API con FastAPI"}
 
-@router.get("/url")
+@app.get("/url")
 async def ruta():
     return {"message" : "https://fastapi.tiangolo.com/es/tutorial"}

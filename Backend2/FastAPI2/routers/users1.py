@@ -15,12 +15,6 @@ class User(BaseModel):
     age: int
     country: str
 
-class UserResponder(BaseModel):
-    id: int
-    name: str
-    surname: str
-    age: int
-
 
 users_data = [User(id = 1, name = "Darli Mariela", surname = "Gomera", age = 30, country = "1234"),
             User(id = 2, name = "Juan", surname = "Perez", age = 25, country = "123"),
