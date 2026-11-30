@@ -15,8 +15,15 @@ class User(BaseModel):
     age: int
     country: str
 
-users_data = [User(id = 1, name = "Darli Mariela", surname = "Gomera", age = 30, country = "EEUU"),
-            User(id = 2, name = "Juan", surname = "Perez", age = 25, country = "RD"),
+class UserResponder(BaseModel):
+    id: int
+    name: str
+    surname: str
+    age: int
+
+
+users_data = [User(id = 1, name = "Darli Mariela", surname = "Gomera", age = 30, country = "1234"),
+            User(id = 2, name = "Juan", surname = "Perez", age = 25, country = "123"),
             User(id = 3, name = "Maria", surname = "Lopez", age = 28, country = "Chile")
         ]  
 
@@ -49,13 +56,13 @@ async def user_one(id: int):
     try:
         return list(user_list)[0]
     except:
-        return {"Error" : "Usuario no encontrado"}
+        return {"Error" : "Usuario no encontrado"} 
 
 # Post
 
-@app2.post("/user", response_model= User ,status_code = status.HTTP_201_CREATED)
-async def user_post(user: User):
-    
+@app2.post("/user", status_code=status.HTTP_201_CREATED)
+async def user_post(user: User): 
+
     for existing_users in users_data:
         if existing_users.id == user.id:
             raise HTTPException(status_code= 404, detail="Usuario con el mismo ID ya existe")
@@ -67,7 +74,7 @@ async def user_post(user: User):
             raise HTTPException(status_code = 422, detail = "Ninguno de los parametros pueden estar vacíos")
         
         elif user.age <= 0:
-            raise HTTPException(status_code = status.HTTP_422_UNPROCESSABLE_ENTITY, detail = "La edad debe ser mayor a 0")
+            raise HTTPException(status_code = status.HTTP_422_UNPROCESSABLE_ENTITY, detail = "La edad debe ser mayor a 0") 
         
     # Agregamos el nuevo usuario a la lista de usuarios.
     users_data.append(user)
