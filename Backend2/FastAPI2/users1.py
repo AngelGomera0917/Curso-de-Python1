@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 
+from fastapi import HTTPException, status
+
 from pydantic import BaseModel
 
 # Creando una instancia de la aplicación FastAPI
@@ -51,21 +53,21 @@ async def user_one(id: int):
 
 # Post
 
-@app2.post("/user")
+@app2.post("/user", response_model= User ,status_code = status.HTTP_201_CREATED)
 async def user_post(user: User):
     
     for existing_users in users_data:
         if existing_users.id == user.id:
-            return {"Error" : "Usuario con el mismo ID ya existe"}
+            raise HTTPException(status_code= 404, detail="Usuario con el mismo ID ya existe")
 
         elif existing_users.name == user.name or existing_users.surname == user.surname:
-            return {"Error" : "Usuario con el mismo nombre o apellido ya existe"}
+            raise HTTPException(status_code = 409, detail = "Usuario con el mismo nombre o apellido ya existe")
         
         elif user.name == "" or user.surname == "" or user.country == "" or user.age == "":
-            return {"Error" : "Ninguno de los parametros pueden estar vacíos"}
+            raise HTTPException(status_code = 422, detail = "Ninguno de los parametros pueden estar vacíos")
         
         elif user.age <= 0:
-            return {"Error" : "La edad debe ser mayor a 0"}
+            raise HTTPException(status_code = status.HTTP_422_UNPROCESSABLE_ENTITY, detail = "La edad debe ser mayor a 0")
         
     # Agregamos el nuevo usuario a la lista de usuarios.
     users_data.append(user)
@@ -84,7 +86,7 @@ async def user_put(user: User):
         
     return {"Error" : "No se ha encontrado un usuario con este ID"}
 
-#delete
+# delete
 
 @app2.delete("/user/{id}")
 async def user_delete(id: int):
