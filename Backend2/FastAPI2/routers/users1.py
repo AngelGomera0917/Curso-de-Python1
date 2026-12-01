@@ -1,4 +1,4 @@
-from fastapi import APIRouter, staticfiles
+from fastapi import APIRouter
 
 from fastapi import HTTPException, status
 
