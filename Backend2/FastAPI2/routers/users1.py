@@ -51,7 +51,7 @@ async def user_one(id: int):
     try:
         return list(user_list)[0]
     except:
-        return {"Error" : "Usuario no encontrado"} 
+        raise HTTPException(status_code = status.HTTP_404_NOT_FOUND, detail = "Usuario no encontrado") 
 
 # Post
 
