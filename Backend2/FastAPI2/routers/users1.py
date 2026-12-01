@@ -13,7 +13,7 @@ class User(BaseModel):
     id: int
     name: str = Field(min_length=2, max_length=120) # Esto asegura que el nombre tenga al menos 2 caracteres y un máximo de 120 caracteres.
     surname: str = Field(min_length=2, max_length=120) # Esto asegura que el apellido tenga al menos 2 caracteres y un máximo de 120 caracteres.
-    age: int
+    age: int = Field(gt=0, le=120)
     country: str = Field(min_length=2, max_length=120)
 
 
@@ -61,9 +61,6 @@ async def user_post(user: User):
     for existing_users in users_data:
         if existing_users.id == user.id:
             raise HTTPException(status_code= 404, detail="Usuario con el mismo ID ya existe")
-        
-        elif user.age <= 0:
-            raise HTTPException(status_code = status.HTTP_422_UNPROCESSABLE_ENTITY, detail = "La edad debe ser mayor a 0") 
         
     # Agregamos el nuevo usuario a la lista de usuarios.
     users_data.append(user)
