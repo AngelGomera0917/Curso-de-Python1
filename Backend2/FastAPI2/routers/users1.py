@@ -16,7 +16,6 @@ class User(BaseModel):
     age: int = Field(gt=0, le=120)
     country: str = Field(min_length=2, max_length=120)
 
-
 users_data = [User(id = 1, name = "Darli Mariela", surname = "Gomera", age = 30, country = "EE.UU"),
             User(id = 2, name = "Juan", surname = "Perez", age = 25, country = "R.D"),
             User(id = 3, name = "Maria", surname = "Lopez", age = 28, country = "Chile")
