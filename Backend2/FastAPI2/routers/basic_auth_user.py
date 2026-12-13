@@ -37,7 +37,7 @@ users_db = {
 
 def search_user_db(username: str):
     if username in users_db:
-        user_dict = users_db[username]
+        user_dict = users_db[username] 
         return UserDB(**user_dict)
 
 @app.post("/login")
@@ -52,7 +52,7 @@ async def login(form : OAuth2PasswordRequestForm = Depends()):
     
     user = search_user_db(form.username)
     
-    if form.password != user.username:
+    if form.password != user.password:
         raise HTTPException(
             status_code = 404, 
             detail = "La contraseña es incorrecta."
