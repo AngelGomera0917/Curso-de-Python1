@@ -40,6 +40,23 @@ def search_user_db(username: str):
         user_dict = users_db[username] 
         return UserDB(**user_dict)
 
+async def current_user(token : str = Depends(oauth2_scheme)):
+    user = search_user_db(token)
+    
+    if not user:
+        raise HTTPException(
+            status_code = 401, 
+            detail = "Credenciales de autenticacion invalidas"
+        )
+    
+    if user.disabled:
+        raise HTTPException(
+            status_code = status.HTTP_401_UNAUTHORIZED,
+            detail = "El usuario esta inactivo"
+        )
+
+
+
 @app.post("/login")
 async def login(form : OAuth2PasswordRequestForm = Depends()):
     userdb = users_db.get(form.username)
@@ -61,3 +78,7 @@ async def login(form : OAuth2PasswordRequestForm = Depends()):
     return {"access_token" : user.username,
             "token_type" : "bearer"
         }
+
+@app.get("/user/me")
+async def me(user : User = Depends(current_user)):
+    return user
