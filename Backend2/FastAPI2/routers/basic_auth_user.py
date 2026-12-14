@@ -22,7 +22,7 @@ users_db = {
         "username": "darli0917",
         "full_name": "Darli Mariela",
         "age" : 22,
-        "disabled": True,
+        "disabled": False,
         "password" : "123456"
     },
     
@@ -30,7 +30,7 @@ users_db = {
         "username": "gomera1717",
         "full_name": "Angel Gomera",
         "age" : 25,
-        "disabled": False,
+        "disabled": True,
         "password" : "654321"
     }
 }
@@ -39,9 +39,14 @@ def search_user_db(username: str):
     if username in users_db:
         user_dict = users_db[username] 
         return UserDB(**user_dict)
+    
+def search_user(username: str):
+    if username in users_db:
+        user_dict = users_db[username] 
+        return User(**user_dict)
 
 async def current_user(token : str = Depends(oauth2_scheme)):
-    user = search_user_db(token)
+    user = search_user(token)
     
     if not user:
         raise HTTPException(
@@ -54,7 +59,7 @@ async def current_user(token : str = Depends(oauth2_scheme)):
             status_code = status.HTTP_401_UNAUTHORIZED,
             detail = "El usuario esta inactivo"
         )
-
+    return user
 
 
 @app.post("/login")
