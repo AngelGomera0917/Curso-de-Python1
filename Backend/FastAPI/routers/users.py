@@ -4,16 +4,16 @@
 
 # Importando las librerías necesarias y http_exception para manejar las excepciones HTTP.
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, status
 
 # Importando BaseModel de pydantic para definir modelos de datos
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 # Creando una instancia de la aplicación FastAPI
 router = APIRouter(prefix="/users", tags=["Users"])
 
 # Get, se utiliza para obtener datos del servidor. En este caso, se utiliza para obtener una lista de usuarios en formato JSON.
-@router.get("/user_json")
+@router.get("/")
 
 # Creamos un modelo de datos para representar un usuario
 async def user_json():
@@ -27,26 +27,17 @@ async def user_json():
 # Entidad Usuario
 # Definimos un modelo de datos para representar un usuario
 class Usuario(BaseModel):
-    Name: str
-    Surname: str
-    Age: int
-    Carrera_universitaria: str
-    Url: str
+    Name: str = Field(min_length = 2, max_length = 50) # Esto asegura que el nombre tenga al menos 2 caracteres y un máximo de 50 caracteres.
+    Surname: str = Field(min_length = 2, max_length = 50) # Esto asegura que el apellido tenga al menos 2 caracteres y un máximo de 50 caracteres.
+    Age: int = Field(gt=0, le=120)
+    Carrera_universitaria: str = Field(min_length = 2, max_length = 100)
+    Url: str = Field(min_length = 2, max_length = 100)
 
 @router.get("/user") # Creamos una ruta para retornar un usuario específico
 
 # Llamamos la clase Usuario y retornamos un objeto de tipo Usuario
 async def root_user1():
     return Usuario(Name = "Angel", Surname = "Gomera", Age = 23, Carrera_universitaria = "Desarrollo de Software", Url = "https://github.com/AngelGomera0917/Curso-de-Python1" )
-
-
-# Esta es otra forma de definir un modelo de datos utilizando la clase BaseModel de pydantic para representar un usuario
-class Usuario(BaseModel): # Definimos un modelo de datos para representar un usuario
-    Name: str
-    Surname: str 
-    Age: int
-    Carrera_universitaria: str
-    Url: str
 
 # Creamos una lista de usuarios utilizando la clase Usuario
 user_list = [Usuario(Name = "Angel", Surname = "Gomera", Age = 23, Carrera_universitaria = "Desarrollo de Software", Url = "https://github.com/AngelGomera0917/Curso-de-Python1" ),
