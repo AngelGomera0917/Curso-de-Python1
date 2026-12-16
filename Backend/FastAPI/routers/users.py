@@ -12,9 +12,24 @@ from pydantic import BaseModel, Field
 # Creando una instancia de la aplicación FastAPI
 router = APIRouter(prefix="/users", tags=["Users"])
 
+class Usuario(BaseModel):
+    Name: str = Field(min_length = 2, max_length = 50) # Esto asegura que el nombre tenga al menos 2 caracteres y un máximo de 50 caracteres.
+    Surname: str = Field(min_length = 2, max_length = 50) # Esto asegura que el apellido tenga al menos 2 caracteres y un máximo de 50 caracteres.
+    Age: int = Field(gt=0, le=120)
+    Carrera_universitaria: str = Field(min_length = 2, max_length = 100)
+    Url: str = Field(min_length = 2, max_length = 100)
+
+
+# Creamos una lista de usuarios utilizando la clase Usuario
+user_list = [Usuario(Name = "Angel", Surname = "Gomera", Age = 23, Carrera_universitaria = "Desarrollo de Software", Url = "https://github.com/AngelGomera0917/Curso-de-Python1" ),
+
+Usuario(Name = "Darli", Surname = "Diaz", Age = 23, Carrera_universitaria = "Lenguas Moderna", Url = "https://github.com/darli/Curso-de-Python1" ),
+
+Usuario(Name = "Alexander", Surname = "Romero", Age = 23, Carrera_universitaria = "Medicina", Url = "https://github.com/alexander/Curso-de-Python1" )
+
+]
 # Get, se utiliza para obtener datos del servidor. En este caso, se utiliza para obtener una lista de usuarios en formato JSON.
 @router.get("/")
-
 # Creamos un modelo de datos para representar un usuario
 async def user_json():
     return [{"Name": "Angel","Surname": "Gomera", "Age": 22, "Carrera_Universitaria": "Desarrollo de Software", "Url": "https://github.com/AngelGomera0917/Curso-de-Python1"}, 
@@ -26,33 +41,14 @@ async def user_json():
 
 # Entidad Usuario
 # Definimos un modelo de datos para representar un usuario
-class Usuario(BaseModel):
-    Name: str = Field(min_length = 2, max_length = 50) # Esto asegura que el nombre tenga al menos 2 caracteres y un máximo de 50 caracteres.
-    Surname: str = Field(min_length = 2, max_length = 50) # Esto asegura que el apellido tenga al menos 2 caracteres y un máximo de 50 caracteres.
-    Age: int = Field(gt=0, le=120)
-    Carrera_universitaria: str = Field(min_length = 2, max_length = 100)
-    Url: str = Field(min_length = 2, max_length = 100)
-
-@router.get("/user") # Creamos una ruta para retornar un usuario específico
-
+@router.get("/class") # Creamos una ruta para retornar un usuario específico
 # Llamamos la clase Usuario y retornamos un objeto de tipo Usuario
 async def root_user1():
     return Usuario(Name = "Angel", Surname = "Gomera", Age = 23, Carrera_universitaria = "Desarrollo de Software", Url = "https://github.com/AngelGomera0917/Curso-de-Python1" )
 
-# Creamos una lista de usuarios utilizando la clase Usuario
-user_list = [Usuario(Name = "Angel", Surname = "Gomera", Age = 23, Carrera_universitaria = "Desarrollo de Software", Url = "https://github.com/AngelGomera0917/Curso-de-Python1" ),
-
-Usuario(Name = "Darli", Surname = "Diaz", Age = 23, Carrera_universitaria = "Lenguas Moderna", Url = "https://github.com/darli/Curso-de-Python1" ),
-
-Usuario(Name = "Alexander", Surname = "Romero", Age = 23, Carrera_universitaria = "Medicina", Url = "https://github.com/alexander/Curso-de-Python1" )
-
-]
-
-@router.get("/user_class")
+@router.get("/list")
 async def root_user2():
     return user_list
-
-
 class user_profile(BaseModel):
     id_user: int
     Name: str
