@@ -64,16 +64,16 @@ class UserDB(User):
 # -------------------- Simulacion de BASE DE DATOS --------------------
 
 database_users = {
-    "darlin8777": {
-        "username": "darlin8777",
-        "full_name": "Darlin Hernandez",
-        "age": 19,
+    "darli0917": {
+        "username": "darli0917",
+        "full_name": "Darli Mariela",
+        "age": 23,
         "password": "123456",
         "disabled": False
     },
-    "angel0917": {
-        "username": "angel0917",
-        "full_name": "Angel Antonio Peralta",
+    "gomera1717": {
+        "username": "gomera1717",
+        "full_name": "Angel Antonio Gomera",
         "age": 27,
         "password": "654321",
         "disabled": True
@@ -82,7 +82,7 @@ database_users = {
 # Se simula una "base de datos" con dos usuarios:
 # - darlin8777 (activo)
 # - angel0917 (deshabilitado)
- 
+
 
 # -------------------- FUNCIONES DE BÚSQUEDA DE USUARIO --------------------
 
