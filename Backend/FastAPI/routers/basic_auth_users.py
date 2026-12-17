@@ -111,7 +111,7 @@ async def current_user(token: str = Depends(OAuth2)):
         # Si no se encuentra, se devuelve un error 401 (no autorizado).
         raise HTTPException(
             status.HTTP_401_UNAUTHORIZED, 
-            detail="Token no válido ❌"
+            detail="Credenciales de autenticacion invalidas ❌"
         )
     
     if user_token.disabled:
@@ -158,7 +158,7 @@ async def login(form: OAuth2PasswordRequestForm = Depends()):
 
 # -------------------- ENDPOINT DE USUARIO AUTENTICADO --------------------
 
-@router.get("/users/me")
+@router.get("/user/me")
 async def me(user: User = Depends(current_user)):
     # user -> se obtiene automáticamente gracias a Depends(current_user)
     # Es decir, antes de entrar aquí, FastAPI validará el token.
