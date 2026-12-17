@@ -90,7 +90,7 @@ async def root_class(id_user: int):
 
 
 # Post, se utiliza para enviar datos al servidor y crear un nuevo recurso. En este caso, se utiliza para crear un nuevo usuario.
-@router.post("/post", status_code = 201)
+@router.post("/post", status_code = status.HTTP_201_CREATED)
 async def root_post(user: user_profile): # Recibe un objeto de tipo user_profile):
 
     # Verifica si el usuario ya existe en la base de datos
