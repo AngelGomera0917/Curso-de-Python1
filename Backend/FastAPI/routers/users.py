@@ -50,24 +50,24 @@ async def root_user1():
 async def root_user2():
     return user_list
 class user_profile(BaseModel):
-    id_user: int
+    id: int
     Name: str
     Surname: str
     Age: int 
     
-user_database = [user_profile(id_user = 1, Name = "Emma Elena", Surname = "Gomez Diaz", Age = 25),
-                user_profile(id_user = 2, Name = "Marileisy", Surname = "Peralta Sanchez", Age = 42),
-                user_profile(id_user = 3, Name = "Katherin", Surname = "De Los Santos", Age = 29),]
+user_database = [user_profile(id = 1, Name = "Emma Elena", Surname = "Gomez Diaz", Age = 25),
+                user_profile(id = 2, Name = "Marileisy", Surname = "Peralta Sanchez", Age = 42),
+                user_profile(id = 3, Name = "Katherin", Surname = "De Los Santos", Age = 29),]
 
 # Directorio raiz de la ruta
-@router.get("/")
+@router.get("/user")
 async def root():
     return user_database
 
 # Path, se pasa como parte de la URL y es una ruta que permite acceder a un recurso específico en la aplicación web.
-@router.get("/user_path/{id_user}") # Se define una ruta que recibe un parámetro id_user
+@router.get("/path/{id_user}") # Se define una ruta que recibe un parámetro id_user
 async def root_class(id_user: int):
-    find_user = list(filter(lambda root_class: root_class.id_user == id_user, user_database))
+    find_user = list(filter(lambda root_class: root_class.id == id_user, user_database))
     
     try:
         return find_user[0] # [0] Devuelve el primer (y único) objeto que coincide.
@@ -79,9 +79,9 @@ async def root_class(id_user: int):
 
 # Query, se pasa como parte de la URL, pero no es parte de la ruta y es una forma de enviar parámetros a la ruta para filtrar o modificar la respuesta.
 
-@router.get("/user_query/")
+@router.get("/query")
 async def root_class(id_user: int):
-    find_user = list(filter(lambda root_class: root_class.id_user == id_user, user_database))
+    find_user = list(filter(lambda root_class: root_class.id == id_user, user_database))
     try:
         return find_user[0] # [0] Devuelve el primer (y único) objeto que coincide.
     
@@ -90,12 +90,12 @@ async def root_class(id_user: int):
 
 
 # Post, se utiliza para enviar datos al servidor y crear un nuevo recurso. En este caso, se utiliza para crear un nuevo usuario.
-@router.post("/user_post/", status_code = 201)
+@router.post("/post", status_code = 201)
 async def root_post(user: user_profile): # Recibe un objeto de tipo user_profile):
 
     # Verifica si el usuario ya existe en la base de datos
     for existing_user in user_database:
-        if existing_user.id_user == user.id_user:
+        if existing_user.id == user.id:
             raise HTTPException(status_code = 404, detail = {"Error ❌": " Ya existe un ususario con este ID"})
             
         
@@ -109,7 +109,7 @@ async def root_post(user: user_profile): # Recibe un objeto de tipo user_profile
             
             
         # Si el usuario no existe, lo agrega a la base de datos
-        if user.id_user <= 0: # Verifica si el id_user es válido
+        if user.id <= 0: # Verifica si el id_user es válido
             raise HTTPException(status_code = 400, detail = {"Error ❌": " El id_user debe ser mayor que 0 "})
             
     
@@ -119,12 +119,12 @@ async def root_post(user: user_profile): # Recibe un objeto de tipo user_profile
 
 # Put, se utiliza para actualizar un recurso existente. En este caso, se utiliza para actualizar un usuario existente.
 
-@router.put("/user_put/")
+@router.put("/put")
 async def root_put(user: user_profile):
     # index es para encontrar el índice del usuario en la base de datos y Enumerate es para recorrer la lista de usuarios
     for index, saved_user in enumerate(user_database): # Recorre la base de datos de usuarios
         # Verifica si el usuario existe
-        if saved_user.id_user == user.id_user:
+        if saved_user.id == user.id:
             user_database[index] = user # Actualiza el usuario en la base de datos
             return {"Mensaje": "Usuario actualizado exitosamente ✅", "Usuario Actualizado": user}
         
@@ -134,10 +134,10 @@ async def root_put(user: user_profile):
 
 # Delete, se utiliza para eliminar un recurso existente. En este caso, se utiliza para eliminar un usuario existente.
 
-@router.delete("/user_delete/{id_user}", response_model=user_profile)
+@router.delete("/delete/{id_user}", response_model = user_profile)
 async def root_delete(id_user : int):
     for eliminar in user_database:
-        if eliminar.id_user == id_user: 
+        if eliminar.id == id_user: 
             user_database.remove(eliminar)
             return {"Usuario eliminado": eliminar}
 
