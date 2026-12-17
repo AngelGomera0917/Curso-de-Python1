@@ -62,12 +62,12 @@ async def root_book (id : int):
 
 async def root_post (book : library): 
     
-    for corregir in database_library: 
-        if corregir.id == book.id:
+    for change in database_library: 
+        if change.id == book.id:
             raise HTTPException(status_code = 404, detail = {"Error ❌" : "Ya existe un usuario con este ID"})
             
         
-        if corregir.titulo == book.titulo:
+        if change.titulo == book.titulo:
             raise HTTPException(status_code = 404, detail = {"Error ❌" : "Ya existe un usuario con este titulo"})
             
 
