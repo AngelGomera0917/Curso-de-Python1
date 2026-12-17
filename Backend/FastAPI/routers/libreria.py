@@ -29,7 +29,7 @@ async def root():
 
 # Ruta del path
 
-@router.get("/book_path/{id}")
+@router.get("/path/{id}")
 
 async def root_book (id : int):
     
@@ -43,7 +43,7 @@ async def root_book (id : int):
     
 # Ruta de la Query
 
-@router.get("/book_query/")
+@router.get("/query")
 
 async def root_book (id : int):
     
@@ -58,7 +58,7 @@ async def root_book (id : int):
     
 # Manejo del Post
 
-@router.post("/book_post/", status_code = 201)
+@router.post("/post", status_code = 201)
 
 async def root_post (book : library): 
     
@@ -78,7 +78,7 @@ async def root_post (book : library):
 
 # Manejo del Put
 
-@router.put("/book_put/")
+@router.put("/put")
 
 async def root_put (book : library):
 
@@ -94,7 +94,7 @@ async def root_put (book : library):
 
 # Manejo del Delete
 
-@router.delete("/book_delete/{id}")
+@router.delete("/delete/{id}")
 
 async def root_delete (id : int): 
 
