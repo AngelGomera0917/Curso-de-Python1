@@ -8,7 +8,6 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 router = APIRouter(prefix="/libreria", tags=["Libreria"])
-
 class library(BaseModel): 
     id : int
     titulo : str
@@ -19,7 +18,7 @@ class library(BaseModel):
 database_library = [library(id = 1, titulo = "El señor de los Anillos", autor = "J.R.R Tolkien", stock = 3, año_publicacion = 2005),
                     library(id = 2, titulo = "Harry Potter y la piedra Filosofal", autor = "A.D.M Willian ", stock = 6, año_publicacion = 1987),
                     library(id = 3, titulo = "Cien años de soledad", autor = "Gabriel García Márquez", stock = 1, año_publicacion = 1927)
-                    ]
+                ]
 
 # Ruta principal
 @router.get("/")
@@ -39,8 +38,7 @@ async def root_book (id : int):
                 "Book" : buscar[0]}
     except:
         raise HTTPException(status_code = 404, detail = {"Error" : "Lo sentimos, No hemos encontrado un libro con este ID ❌"})
-        
-    
+
 # Ruta de la Query
 
 @router.get("/query")
@@ -53,9 +51,7 @@ async def root_book (id : int):
                 "Book" : buscar[0]}
     except:
         raise HTTPException(status_code = 404, detail = {"Error" : "Lo sentimos, No hemos encontrado un libro con este ID ❌"})
-        
-    
-    
+
 # Manejo del Post
 
 @router.post("/post", status_code = 201)
@@ -65,17 +61,13 @@ async def root_post (book : library):
     for change in database_library: 
         if change.id == book.id:
             raise HTTPException(status_code = 404, detail = {"Error ❌" : "Ya existe un usuario con este ID"})
-            
-        
+
         if change.titulo == book.titulo:
             raise HTTPException(status_code = 404, detail = {"Error ❌" : "Ya existe un usuario con este titulo"})
-            
 
     database_library.append(book)
     return {"Mensaje": "Book agregado exitosamente ✅",
             "New Book": book} 
-
-
 # Manejo del Put
 
 @router.put("/put")
@@ -88,16 +80,12 @@ async def root_put (book : library):
             return {"Mensaje": "Book Actualizado exitosamente ✅", "New Book update": book} 
 
     raise HTTPException(status_code = 404, detail =  {"Error ❌" : "Libro no encontrado para ser actualizado"})
-    
-
-
 
 # Manejo del Delete
 
 @router.delete("/delete/{id}")
 
 async def root_delete (id : int): 
-
 
     for eliminar in database_library:
         if eliminar.id == id:
