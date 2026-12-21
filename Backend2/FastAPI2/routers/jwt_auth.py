@@ -6,10 +6,17 @@ from pydantic import BaseModel
 
 from jose import jwt
 
+from passlib.context import CryptContext
+
+from datetime import datetime, timedelta, timezone
+
 app = FastAPI()
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
+crypt = CryptContext(schemes=["bcrypt"])
+
+ACCESS_TOKEN_DURATION = 1
 class User(BaseModel):
     username: str 
     full_name: str
@@ -25,7 +32,7 @@ users_db = {
         "full_name": "Darli Mariela",
         "age" : 22,
         "disabled": False,
-        "password" : "123456"
+        "password" : "$2a$12$krcBFGzwb7wRjyIZZIebF.ipyxDEsMamv.xChhgHzMCjpYF3zp0P2"
     },
     
     "gomera1717": {
@@ -33,7 +40,7 @@ users_db = {
         "full_name": "Angel Gomera",
         "age" : 25,
         "disabled": True,
-        "password" : "654321"
+        "password" : "$2a$12$UAJ7Tak/4pZPlMEmMENnVeosddMLY17rwkmMFRdSO.M3G1lRFsi8."
     }
 }
 
@@ -54,12 +61,17 @@ async def login(form : OAuth2PasswordRequestForm = Depends()):
     
     user = search_user_db(form.username)
     
-    if form.password != user.password:
+    if not crypt.verify(form.password, user.password):
         raise HTTPException(
             status_code = 404, 
             detail = "La contraseña es incorrecta."
         )
+    
+    expira = datetime.now(timezone.utc) + timedelta(minutes= ACCESS_TOKEN_DURATION)
+    
+    token = {"Sub": user.username,
+                "Exp": expira}
 
-    return {"access_token" : user.username,
+    return {"access_token" : token,
             "token_type" : "bearer"
         }
