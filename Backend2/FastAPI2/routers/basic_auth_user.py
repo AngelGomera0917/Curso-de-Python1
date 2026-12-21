@@ -1,10 +1,10 @@
-from fastapi import FastAPI, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 
 from pydantic import BaseModel, Field
 
-app = FastAPI()
+router = APIRouter(prefix="/Auth", tags=["Autenticacion"])
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
@@ -62,7 +62,7 @@ async def current_user(token : str = Depends(oauth2_scheme)):
     return user
 
 
-@app.post("/login", status_code= status.HTTP_201_CREATED)
+@router.post("/login", status_code= status.HTTP_201_CREATED)
 async def login(form : OAuth2PasswordRequestForm = Depends()):
     userdb = users_db.get(form.username)
     
@@ -84,6 +84,6 @@ async def login(form : OAuth2PasswordRequestForm = Depends()):
             "token_type" : "bearer"
         }
 
-@app.get("/user/me", response_model= User)
+@router.get("/user/me", response_model= User)
 async def me(user : User = Depends(current_user)):
     return user
