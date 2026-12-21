@@ -50,7 +50,7 @@ async def current_user(token : str = Depends(oauth2_scheme)):
     
     if not user:
         raise HTTPException(
-            status_code = 401, 
+            status_code = status.HTTP_401_UNAUTHORIZED, 
             detail = "Credenciales de autenticacion invalidas"
         )
     
