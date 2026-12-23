@@ -23,7 +23,7 @@ users_db = {
         "full_name": "Darli Mariela",
         "age" : 22,
         "disabled": False,
-        "password" : "$2a$12$krcBFGzwb7wRjyIZZIebF.ipyxDEsMamv.xChhgHzMCjpYF3zp0P2"
+        "password" : "123456"
     },
     
     "gomera1717": {
@@ -31,7 +31,7 @@ users_db = {
         "full_name": "Angel Gomera",
         "age" : 25,
         "disabled": True,
-        "password" : "$2a$12$UAJ7Tak/4pZPlMEmMENnVeosddMLY17rwkmMFRdSO.M3G1lRFsi8."
+        "password" : "654321"
     }
 }
 
