@@ -4,10 +4,23 @@ from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 
 from pydantic import BaseModel
 
+from passlib.context import CryptContext
+
+from datetime import datetime, timedelta, timezone
+
+from jose import jwt
+
 app = FastAPI()
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
+crypt = CryptContext(schemes=["bcrypt"])
+
+ALGORITHM = "HS256"
+
+ACCESS_TOKEN_DURATION = 1
+
+Secret = "jkasdbcjkdsbcjksdbcjksbvchsfdghjgdvchjsdbvchjsvfdgde"
 class User(BaseModel):
     username: str 
     full_name: str
@@ -23,7 +36,7 @@ users_db = {
         "full_name": "Darli Mariela",
         "age" : 22,
         "disabled": False,
-        "password" : "123456"
+        "password" : "$2a$12$krcBFGzwb7wRjyIZZIebF.ipyxDEsMamv.xChhgHzMCjpYF3zp0P2"
     },
     
     "gomera1717": {
@@ -31,7 +44,7 @@ users_db = {
         "full_name": "Angel Gomera",
         "age" : 25,
         "disabled": True,
-        "password" : "654321"
+        "password" : "$2a$12$UAJ7Tak/4pZPlMEmMENnVeosddMLY17rwkmMFRdSO.M3G1lRFsi8."
     }
 }
 
@@ -68,13 +81,20 @@ async def login(form : OAuth2PasswordRequestForm = Depends()):
 
     user = search_user_db(form.username)
 
-    if user.password != form.password:
+    if not crypt.verify(form.password, user.password):
         raise HTTPException(
             status_code = 404, 
             detail = "La contraseña es incorrecta."
         )
+    
+    expire = datetime.now() + timedelta(minutes=ACCESS_TOKEN_DURATION)
 
-    return {"access_token" : user.username,
+    token = {
+        "sub" : user.username,
+        "exp" : expire
+    }
+
+    return {"access_token" : jwt.encode(token, Secret, algorithm=ALGORITHM),
             "token_type" : "bearer"
         }
 
