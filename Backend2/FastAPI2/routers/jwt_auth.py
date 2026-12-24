@@ -8,7 +8,9 @@ from passlib.context import CryptContext
 
 from datetime import datetime, timedelta, timezone
 
-from jose import jwt
+from jose import jwt, JWTError
+
+from jose.exceptions import ExpiredSignatureError
 
 app = FastAPI()
 
@@ -53,15 +55,36 @@ def search_user_db(username: str):
         user_dict = users_db[username] 
         return UserDB(**user_dict)
 
-async def current_user(token : str = Depends(oauth2_scheme)):
-    user = search_user_db(token)
+def search_user(username: str):
+    if username in users_db:
+        user_dict = users_db[username] 
+        return User(**user_dict)
     
-    if not user:
+async def auth_user(token : str = Depends(oauth2_scheme)):
+    
+    try:
+        username = jwt.decode(token, Secret, algorithms=[ALGORITHM]).get("sub")
+        if username is None:
+            raise HTTPException(
+                status_code = status.HTTP_401_UNAUTHORIZED, 
+                detail = "Credenciales de autenticacion invalidas"
+            )
+            
+    except ExpiredSignatureError: # Captura el error específico de token expirado.
+        # I el token ya expiro, se devuelve un error 401 (no autorizado)
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail = " El Token ha expirado ❌ "
+    )
+    except JWTError:
         raise HTTPException(
             status_code = status.HTTP_401_UNAUTHORIZED, 
             detail = "Credenciales de autenticacion invalidas"
         )
     
+    return search_user(username)
+
+async def current_user(user : User = Depends(auth_user)):
     if user.disabled:
         raise HTTPException(
             status_code = status.HTTP_401_UNAUTHORIZED,
@@ -87,7 +110,7 @@ async def login(form : OAuth2PasswordRequestForm = Depends()):
             detail = "La contraseña es incorrecta."
         )
     
-    expire = datetime.now() + timedelta(minutes=ACCESS_TOKEN_DURATION)
+    expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_DURATION)
 
     token = {
         "sub" : user.username,
@@ -98,6 +121,6 @@ async def login(form : OAuth2PasswordRequestForm = Depends()):
             "token_type" : "bearer"
         }
 
-@app.get("/user/me", response_model= User)
+@app.get("/user/me")
 async def me(user : User = Depends(current_user)):
     return user
