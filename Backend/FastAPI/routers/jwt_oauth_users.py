@@ -24,7 +24,7 @@ from jose.exceptions import ExpiredSignatureError # Excepción específica para 
 from passlib.context import CryptContext # Librería para hashing de contraseñas.
 
 # utc para manejar las fechas en formato universal
-from datetime import datetime, timedelta, UTC # Manejo de fechas y tiempos (para expiración de tokens).
+from datetime import datetime, timedelta, timezone # Manejo de fechas y tiempos (para expiración de tokens).
 
 
 # -------------------- Algoritmo de Firma para el TOKEN --------------------
@@ -190,7 +190,7 @@ async def login(form : OAuth2PasswordRequestForm = Depends() ):
     access_token_expiration = timedelta(minutes = ACCESS_TOKEN_DURATION) # Duración del token
     
     # UTC -> Tiempo Universal Coordinado (zona horaria estándar)
-    expire = datetime.now(UTC) + access_token_expiration # Tiempo de expiración del token
+    expire = datetime.now(timezone.utc) + access_token_expiration # Tiempo de expiración del token
 
     payload = {
         "sub" : user.username,
