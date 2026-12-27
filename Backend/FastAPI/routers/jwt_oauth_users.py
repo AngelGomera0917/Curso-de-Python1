@@ -205,7 +205,7 @@ async def login(form : OAuth2PasswordRequestForm = Depends() ):
 
 # -------------------- ENDPOINT DE USUARIO AUTENTICADO --------------------
 
-@router.get("/users/me")
+@router.get("/user/me")
 async def me(user: User = Depends(current_user)):
     # user -> se obtiene automáticamente gracias a Depends(current_user)
     # Es decir, antes de entrar aquí, FastAPI validará el token.
