@@ -14,7 +14,7 @@ from jose.exceptions import ExpiredSignatureError
 
 router = APIRouter(prefix="/jwt", tags=["Autenticacion JWT"])
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="jwt/login")
 
 crypt = CryptContext(schemes=["bcrypt"])
 
@@ -87,12 +87,12 @@ async def auth_user(token : str = Depends(oauth2_scheme)):
 async def current_user(user : User = Depends(auth_user)):
     if user.disabled:
         raise HTTPException(
-            status_code = status.HTTP_401_UNAUTHORIZED,
+            status_code = status.HTTP_403_FORBIDDEN,
             detail = "El usuario esta inactivo"
         )
     return user
 
-@router.post("/login", status_code= status.HTTP_201_CREATED)
+@router.post("/login", status_code= status.HTTP_200_OK)
 async def login(form : OAuth2PasswordRequestForm = Depends()):
     userdb = users_db.get(form.username)
 
