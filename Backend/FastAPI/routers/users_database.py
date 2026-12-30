@@ -7,6 +7,8 @@ from fastapi import APIRouter, HTTPException
 
 from Database.models.models_user import user_profile
 
+from Database.schemas.user import user_schema
+
 from Database.client_db import db_client
 
 # Creando una instancia de la aplicación FastAPI
@@ -54,6 +56,8 @@ async def root_class(id_user: int):
 @router.post("/post/", response_model = user_profile, status_code = 201)
 async def root_post(user: user_profile): # Recibe un objeto de tipo user_profile):
 
+    # nuevo = db_client.local.users.insert_one(dict(user))
+    # return {"id" : str(nuevo.inserted_id), **dict(user)}
     # # Verifica si el usuario ya existe en la base de datos
     # for existing_user in user_database:
     #     if existing_user.id_user == user.id_user:
@@ -72,12 +76,18 @@ async def root_post(user: user_profile): # Recibe un objeto de tipo user_profile
     #     # Si el usuario no existe, lo agrega a la base de datos
     #     if user.id_user <= 0: # Verifica si el id_user es válido
     #         raise HTTPException(status_code = 400, detail = {"Error ❌": " El id_user debe ser mayor que 0 "})
-    # user_dict = user.dict()
-    # nuevo = db_client.local.users.insert_one(dict(user))
-    # return {"id" : str(nuevo.inserted_id), **dict(user)}
+    
+    user_dict = dict(user)
+    del user_dict["id"]
+    
+    id_user = db_client.local.users.insert_one(user_dict).inserted_id
+    
+    new_user = user_schema(db_client.local.users.find_one({"_id":id_user}))
+    
+    return user_profile(**new_user)
     
     # user_database.append(user) # Agrega el usuario a la base de datos
-    return {"Mensaje": "Usuario creado exitosamente ✅", "Nuevo Usuario": user} # Retorna un mensaje de éxito y el usuario creado
+    # return {"Mensaje": "Usuario creado exitosamente ✅", "Nuevo Usuario": user} # Retorna un mensaje de éxito y el usuario creado
 
 
 # Put, se utiliza para actualizar un recurso existente. En este caso, se utiliza para actualizar un usuario existente.
