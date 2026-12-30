@@ -7,6 +7,7 @@ from pydantic import BaseModel
 # Entidad user_profile
 # Definimos un modelo de datos para representar un usuario
 class user_profile(BaseModel):
-    id : int
+    id : str | None
     username: str
+    email: str
     age: int
